@@ -17,8 +17,8 @@ need "$root/app.js" "function dkSpark"
 need "$root/style.css" ".dk-ev"
 need "$root/style.css" ".tone-amber"
 need "$root/index.html" "仁禾管理顧問"
-need "$root/index.html" "renhe74123@gmail.com"
-need "$root/index.html" "LINE 官方帳號：@891tcxhu"
+need "$root/index.html" "tommyliu2009@gmail.com"
+need "$root/index.html" "LINE 官方帳號：tommyliu2009"
 need "$root/index.html" "不構成投資建議"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
