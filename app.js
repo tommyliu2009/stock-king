@@ -208,7 +208,7 @@ function quoteFoot(x,built,maxDay){
   return `<p class="dk-meta">${when}</p><p class="dk-meta">${esc(dayLag(x.d,x.k==='idx'?maxDay:''))}</p><p class="dk-meta">來源：${idxLinks(x)}。</p><details><summary>來源說明</summary><p class="dk-meta">${esc(idxSourceText(x))}</p></details>`;
 }
 function spreadText(rows,pick){const c={};rows.forEach(x=>{const k=pick(x)||'未提供';c[k]=(c[k]||0)+1});return Object.keys(c).sort((a,b)=>a<b?1:a>b?-1:0).map(k=>`${k}（${c[k]} 檔）`).join('、')||'未提供'}
-function ad3(){return `<p class="ad3"><span>仁禾管理顧問</span><a href="mailto:renhe74123@gmail.com">renhe74123@gmail.com</a><a href="https://line.me/R/ti/p/@891tcxhu" target="_blank" rel="noopener">LINE 官方帳號：@891tcxhu</a></p>`}
+function ad3(){return `<p class="ad3"><span>仁禾管理顧問</span><a href="mailto:tommyliu2009@gmail.com">tommyliu2009@gmail.com</a><span>Line 帳號: tommyliu2009</span></p>`}
 function dashView(m){const draw=()=>{if(tab!=='dash')return;m.innerHTML=tabs()+dashboardHtml();bindDash()};if(GX||GX_ERR)return draw();m.innerHTML=tabs()+'<p class="count">市場主控台載入中…</p>';fetch('data/gidx.json?v='+encodeURIComponent(D.meta.built)).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{GX=j;GX_ERR=false}).catch(()=>{GX=null;GX_ERR=true}).then(()=>{if(tab==='dash')draw()})}
 function dashboardHtml(){
   const meta=D.meta,g=meta.g||{},idx=GX&&Array.isArray(GX.x)?GX.x.filter(x=>x.k==='idx'):[],fxs=GX&&Array.isArray(GX.x)?GX.x.filter(x=>x.k==='fx'):[],maxDay=idx.map(x=>x.d).filter(Boolean).sort().at(-1)||'';
